@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>당신의 1표는 어떻게 설계되는가 | 정당 선거 룰 메이커와 시뮬레이터</title>
+    
+    <!-- SEO Meta Tags -->
+    <meta name="description" content="정당 투표의 결과는 고정값이 아닙니다. 최고위, 전준위, 선관위, 당무위가 합의하는 지역별 가중치 설계에 따라 최종 당선자와 당신의 1표의 실질 가치가 어떻게 뒤바뀌는지 득표수 시뮬레이션을 통해 직접 확인해 보세요.">
+    <meta name="keywords" content="정당 투표, 선거 시뮬레이션, 전당대회 룰, 가중치 계산, 표가치 왜곡, 최고위원회, 선거관리위원회, 당무위원회">
+    <meta property="og:title" content="당신의 1표는 어떻게 설계되는가 | 선거 가중치 시뮬레이터">
+    <meta property="og:description" content="설계된 지역 가중치 프리셋에 따라 후보자별 득표수가 어떻게 출렁이고 역전되는지 실시간 누적 차트로 확인하세요.">
+    <meta property="og:type" content="website">
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&family=Outfit:wght@400;600;700;800&family=Noto+Sans+KR:wght@300;400;500;700&display=swap" rel="stylesheet">
+    
+    <!-- CSS Link -->
+    <link rel="stylesheet" href="style.css?v=2">
+</head>
+<body>
+    <!-- Background glow elements -->
+    <div class="glow-bg glow-1"></div>
+    <div class="glow-bg glow-2"></div>
+    <div class="glow-bg glow-3"></div>
+
+    <header class="hero-header">
+        <div class="container">
+            <div class="badge">Rule-Maker Simulation</div>
+            <h1>당신의 1표는 어떻게<br><span class="gradient-text">설계되는가</span></h1>
+            <p class="subtitle">
+                "정당 선거의 득표율 70% 반영은 공정의 절대 공식이 아닙니다."<br>
+                기구들이 조율하는 '지역별 표 가치 가중치'라는 미세 조정을 거치면, 유권자 수십만 명의 실제 선택이 왜곡되고 당선자가 소리 없이 뒤바뀝니다.
+            </p>
+            <div class="scroll-indicator">
+                <span class="mouse-icon"><span class="wheel"></span></span>
+                <span class="scroll-text">스크롤하여 룰 설계의 세계로 진입</span>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <!-- SECTION 1: 기구의 역할과 권한 흐름 (워터폴 다이어그램) -->
+        <section id="authority-flow" class="dashboard-section">
+            <div class="section-header">
+                <span class="section-num">01</span>
+                <h2>룰 메이커의 설계 지도 <span class="accent-text">(권한 워터폴)</span></h2>
+                <p>선거판의 틀을 짜는 4대 핵심 정당 기구들이 어떻게 유기적인 상하 관계로 규칙을 최종 결정하는지 확인해 보세요.</p>
+            </div>
+
+            <div class="grid-layout col-2-1">
+                <!-- Vertical Timeline Flow -->
+                <div class="glass-panel flow-timeline-container">
+                    <div class="timeline-line"></div>
+                    
+                    <!-- Timeline Node 1 -->
+                    <div class="timeline-item active" data-step="1">
+                        <div class="timeline-marker">
+                            <span class="step-num">01</span>
+                            <span class="marker-pulse"></span>
+                        </div>
+                        <div class="timeline-brief">
+                            <span class="step-tag">시동 의결</span>
+                            <h3>최고위원회</h3>
+                            <p class="role-one-liner">"선거 판을 깔고 룰 메이커들을 임명하는 기구"</p>
+                        </div>
+                    </div>
+
+                    <!-- Timeline Node 2 -->
+                    <div class="timeline-item" data-step="2">
+                        <div class="timeline-marker">
+                            <span class="step-num">02</span>
+                            <span class="marker-pulse"></span>
+                        </div>
+                        <div class="timeline-brief">
+                            <span class="step-tag">설계 기획</span>
+                            <h3>전당대회준비위원회 (전준위)</h3>
+                            <p class="role-one-liner">"지역별 가중치, 반영 비율 등 핵심 룰의 장인"</p>
+                        </div>
+                    </div>
+
+                    <!-- Timeline Node 3 -->
+                    <div class="timeline-item" data-step="3">
+                        <div class="timeline-marker">
+                            <span class="step-num">03</span>
+                            <span class="marker-pulse"></span>
+                        </div>
+                        <div class="timeline-brief">
+                            <span class="step-tag">집행 관리</span>
+                            <h3>선거관리위원회 (선관위)</h3>
+                            <p class="role-one-liner">"기탁금 심사 및 선거운동 규칙을 연출하는 집행자"</p>
+                        </div>
+                    </div>
+
+                    <!-- Timeline Node 4 -->
+                    <div class="timeline-item" data-step="4">
+                        <div class="timeline-marker">
+                            <span class="step-num">04</span>
+                            <span class="marker-pulse"></span>
+                        </div>
+                        <div class="timeline-brief">
+                            <span class="step-tag">최종 승인</span>
+                            <h3>당무위원회</h3>
+                            <p class="role-one-liner">"설계된 규칙의 효력을 허가하고 예외를 발동하는 통제실"</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Detailed Card Display -->
+                <div class="detail-card-pane">
+                    <div class="glass-panel detail-card active" id="detail-1">
+                        <div class="detail-header">
+                            <span class="step-badge-icon">⚙️</span>
+                            <h3>최고위원회</h3>
+                        </div>
+                        <p class="detail-text">
+                            전당대회의 시기 및 장소 등 기본적인 선거의 기초 구조를 의결합니다. 특히, 룰을 실제로 깎는 **전준위와 선관위의 구성 인원(위원장 및 위원)을 임명할 권한**을 가집니다. 즉, 본인 정파의 입맛에 맞는 인물들을 전면에 배치하여 유리한 룰 설계를 유도하는 시동 장치 역할을 합니다.
+                        </p>
+                        <div class="connection-tip">
+                            💡 <strong>연계 룰:</strong> 전준위 위원 임명을 통해 하단의 <em>'지역 가중치 룰'</em> 기획 방향을 사실상 주도합니다.
+                        </div>
+                    </div>
+
+                    <div class="glass-panel detail-card" id="detail-2">
+                        <div class="detail-header">
+                            <span class="step-badge-icon">📝</span>
+                            <h3>전당대회준비위원회</h3>
+                        </div>
+                        <p class="detail-text">
+                            일반 당원과 대의원의 비중 조율, 선거운동 방식 설계뿐만 아니라, **특정 지역(예: 영남권 혹은 수도권) 당원 표 가치에 곱할 '가중치 비율'**을 직접 기획합니다. 선거에 참가하는 후보군별 유리한 지역 분포를 분석한 뒤, 특정 지역의 가중치 배수를 조작하는 가장 실질적이고 세밀한 설계 기구입니다.
+                        </p>
+                        <div class="connection-tip">
+                            💡 <strong>연계 룰:</strong> 하단 시뮬레이터의 <em>'지역별 가중치(수도권, 영남, 기타) 배수 설정'</em>을 직접 작성하는 설계 주체입니다.
+                        </div>
+                    </div>
+
+                    <div class="glass-panel detail-card" id="detail-3">
+                        <div class="detail-header">
+                            <span class="step-badge-icon">⚖️</span>
+                            <h3>선거관리위원회</h3>
+                        </div>
+                        <p class="detail-text">
+                            선거 진행을 총괄 관리하며, 후보자 자격 심사(기탁금 검토 포함)와 합동 토론회 횟수, 선거인단 명부 발송 범위 등을 제어합니다. 기탁금 액수를 대폭 높여 자금력이 약한 후보들의 예비 등록을 원천 차단하거나, 방송 토론 횟수를 줄여 인지도가 낮은 도전자 후보를 물리적으로 견제하는 관리 권한을 행사합니다.
+                        </p>
+                        <div class="connection-tip">
+                            💡 <strong>연계 룰:</strong> 선거 기동 규칙을 감시하여 규칙 위반 시 자격을 정지시키는 실무 집행관입니다.
+                        </div>
+                    </div>
+
+                    <div class="glass-panel detail-card" id="detail-4">
+                        <div class="detail-header">
+                            <span class="step-badge-icon">🛡️</span>
+                            <h3>당무위원회</h3>
+                        </div>
+                        <p class="detail-text">
+                            전준위가 상정해 올린 룰 세부 확정안을 심의하고 의결하여 **최종 법적 효력**을 선포합니다. 또한 비상상황이 선포되었을 때 예외 조항(예: 피선거권 자격 미달 후보의 자격 강제 부여, 당대표 출마를 위한 사퇴 시한 우회 조항 승인)을 발동하여 룰 자체의 효력을 일시적으로 덮어씌울 수 있는 무소불위의 방패 역할을 합니다.
+                        </p>
+                        <div class="connection-tip">
+                            💡 <strong>연계 룰:</strong> 최종 결정된 가중치 배수가 표심을 바꿀 수 있도록 승인하여 도장을 찍어주는 관문입니다.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 2: 가중치 룰 시뮬레이터 (득표수 기반) -->
+        <section id="weight-simulator" class="dashboard-section">
+            <div class="section-header">
+                <span class="section-num">02</span>
+                <h2>보이지 않는 왜곡, <span class="accent-text">'지역 가중치' 시뮬레이터</span></h2>
+                <p>일반 투표수가 동일하더라도 기구들이 승인하는 지역 가중치 룰에 따라, 총 환산 득표수와 최종 당선자가 역전되는 현상을 확인해 보세요.</p>
+            </div>
+
+            <div class="grid-layout col-2-1">
+                <!-- Preset Controls Panel -->
+                <div class="glass-panel controls-card">
+                    <div class="controls-header">
+                        <h3>가중치 설계 룰 선택 (전준위/당무위 의결사항)</h3>
+                        <p>원하는 룰 카드를 클릭해 보세요. 적용된 룰에 따라 가중치가 실시간 반영됩니다.</p>
+                    </div>
+
+                    <div class="preset-options">
+                        <!-- Option 1 -->
+                        <div class="preset-option-card active" data-preset="equal">
+                            <div class="preset-badge">Option 1</div>
+                            <div class="preset-title">균등 반영 룰 (기본값)</div>
+                            <p class="preset-desc">모든 권역의 1인 1표 가치를 1.0배로 동일하게 반영합니다.</p>
+                            <div class="preset-coefficients">
+                                <span>수도권 1.0x</span>
+                                <span>영남권 1.0x</span>
+                                <span>호남·기타 1.0x</span>
+                            </div>
+                        </div>
+
+                        <!-- Option 2 -->
+                        <div class="preset-option-card" data-preset="yeoungnam-15">
+                            <div class="preset-badge">Option 2</div>
+                            <div class="preset-title">영남권 당원 배려 룰</div>
+                            <p class="preset-desc">당원이 대거 몰려있는 영남 지역 당원들의 가치를 1.5배로 가중합니다.</p>
+                            <div class="preset-coefficients">
+                                <span>수도권 1.0x</span>
+                                <span class="coeff-highlight red-text">영남권 1.5x</span>
+                                <span>호남·기타 1.0x</span>
+                            </div>
+                        </div>
+
+                        <!-- Option 3 -->
+                        <div class="preset-option-card" data-preset="yeoungnam-20">
+                            <div class="preset-badge">Option 3</div>
+                            <div class="preset-title">영남 대폭 강화 룰</div>
+                            <p class="preset-desc">영남 당원 권한을 대폭 확대하여 영남 1표를 수도권 2표 상당으로 평가합니다.</p>
+                            <div class="preset-coefficients">
+                                <span>수도권 1.0x</span>
+                                <span class="coeff-highlight red-text">영남권 2.0x</span>
+                                <span>호남·기타 1.0x</span>
+                            </div>
+                        </div>
+
+                        <!-- Option 4 -->
+                        <div class="preset-option-card" data-preset="capital-15">
+                            <div class="preset-badge">Option 4</div>
+                            <div class="preset-title">수도권 승부처 강조 룰</div>
+                            <p class="preset-desc">수도권 집중 승부처 공략을 위해 수도권 당원의 표를 1.5배로 환산합니다.</p>
+                            <div class="preset-coefficients">
+                                <span class="coeff-highlight blue-text">수도권 1.5x</span>
+                                <span>영남권 1.0x</span>
+                                <span>호남·기타 1.0x</span>
+                            </div>
+                        </div>
+
+                        <!-- Option 5 -->
+                        <div class="preset-option-card" data-preset="balanced">
+                            <div class="preset-badge">Option 5</div>
+                            <div class="preset-title">지역 균형 안배 룰</div>
+                            <p class="preset-desc">조직세가 약한 호남 및 타지역 가치를 높이고 수도권 비중을 낮춥니다.</p>
+                            <div class="preset-coefficients">
+                                <span>수도권 1.0x</span>
+                                <span class="coeff-highlight">영남권 1.2x</span>
+                                <span class="coeff-highlight mint-text">호남·기타 1.8x</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Simulation Visualizing Column -->
+                <div class="glass-panel visualization-card">
+                    <div class="viz-header">
+                        <h3>실시간 환산 득표수 시뮬레이터</h3>
+                        <p>지역별 실물 투표수에 가중치를 결합한 최종 <strong>환산 득표수(총합)</strong> 결과입니다.</p>
+                    </div>
+
+                    <div class="segmented-chart-container">
+                        <!-- Candidate A Stacked Bar -->
+                        <div class="candidate-bar-section">
+                            <div class="cand-label-row">
+                                <div class="cand-profile">
+                                    <span class="cand-avatar">⚡</span>
+                                    <div>
+                                        <span class="cand-name">수도권 강자 후보 (A)</span>
+                                        <span class="cand-tagline">수도권 몰표 | 영남 지지 보통</span>
+                                    </div>
+                                </div>
+                                <div class="cand-total-score">
+                                    <span class="score-number" id="score-a">65,000</span>
+                                    <span class="score-unit">표</span>
+                                </div>
+                            </div>
+
+                            <div class="stacked-bar-outer">
+                                <div class="stacked-bar" id="bar-outer-a">
+                                    <div class="segment seg-capital" id="seg-a-capital" style="width: 61.5%;">
+                                        <span class="seg-val">40,000표</span>
+                                    </div>
+                                    <div class="segment seg-yeongnam" id="seg-a-yeongnam" style="width: 15.4%;">
+                                        <span class="seg-val">10,000표</span>
+                                    </div>
+                                    <div class="segment seg-others" id="seg-a-others" style="width: 23.1%;">
+                                        <span class="seg-val">15,000표</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Candidate B Stacked Bar -->
+                        <div class="candidate-bar-section">
+                            <div class="cand-label-row">
+                                <div class="cand-profile">
+                                    <span class="cand-avatar">🏛️</span>
+                                    <div>
+                                        <span class="cand-name">영남권 강자 후보 (B)</span>
+                                        <span class="cand-tagline">수도권 부진 | 영남 압도적 지지</span>
+                                    </div>
+                                </div>
+                                <div class="cand-total-score">
+                                    <span class="score-number" id="score-b">60,000</span>
+                                    <span class="score-unit">표</span>
+                                </div>
+                            </div>
+
+                            <div class="stacked-bar-outer">
+                                <div class="stacked-bar" id="bar-outer-b">
+                                    <div class="segment seg-capital" id="seg-b-capital" style="width: 25.0%;">
+                                        <span class="seg-val">15,000표</span>
+                                    </div>
+                                    <div class="segment seg-yeongnam" id="seg-b-yeongnam" style="width: 58.3%;">
+                                        <span class="seg-val">35,000표</span>
+                                    </div>
+                                    <div class="segment seg-others" id="seg-b-others" style="width: 16.7%;">
+                                        <span class="seg-val">10,000표</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Segment Legends -->
+                    <div class="chart-legends">
+                        <div class="legend-item"><span class="legend-dot dot-capital"></span>수도권 (기초: A 4.0만표 / B 1.5만표)</div>
+                        <div class="legend-item"><span class="legend-dot dot-yeongnam"></span>영남권 (기초: A 1.0만표 / B 3.5만표)</div>
+                        <div class="legend-item"><span class="legend-dot dot-others"></span>호남·기타 (기초: A 1.5만표 / B 1.0만표)</div>
+                    </div>
+
+                    <!-- Outcome Alert Banner -->
+                    <div class="outcome-banner" id="outcome-alert-box">
+                        <div class="outcome-icon" id="outcome-icon-symbol">👑</div>
+                        <div class="outcome-details">
+                            <h4 id="outcome-winner-title">수도권 후보 A 당선 유력!</h4>
+                            <p id="outcome-winner-desc">가중치를 똑같이 반영한 기본 룰에 따라, 총 65,000표를 확보하여 영남 후보 B(60,000표)를 앞섰습니다.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <p>"민주주의는 단지 다수결을 따르는 것만이 아닙니다. 다수결을 계산하는 룰의 설계 속에 보이지 않는 힘이 존재합니다."</p>
+            <p class="copyright">&copy; 2026 1표의 설계자 시뮬레이션 프로젝트. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Script Link -->
+    <script src="app.js?v=2"></script>
+</body>
+</html>
